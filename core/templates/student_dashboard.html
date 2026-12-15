@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Student Dashboard</h2>
+  <p>Welcome, {{ request.user.username }}. Your results and attendance will appear here.</p>
+</div>
+{% endblock %}

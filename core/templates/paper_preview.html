@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generated Question Paper</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f0fa;
+            padding: 30px;
+        }
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        h1, h2 {
+            color: #59358c;
+        }
+        .question {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        .answer {
+            color: #26734d;
+            margin: 8px 0;
+        }
+        .total {
+            font-weight: bold;
+            color: #59358c;
+            font-size: 20px;
+        }
+        @media print {
+            button { display: none; }
+            body { background: white; }
+        }
+        #answer-key {
+    page-break-before: always;
+    break-before: page;
+}
+
+body.print-answer #answer-key {
+    page-break-before: auto !important;
+    break-before: auto !important;
+}
+@media print {
+    body.print-paper #answer-key {
+        display: none !important;
+    }
+
+    body.print-answer #question-paper {
+        display: none !important;
+    }
+
+    button {
+        display: none !important;
+    }
+}
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="question-paper">
+       
+
+    <h1>{{ school.name }}</h1>
+    <h2>Mathematics Question Paper</h2>
+
+    <p>Total Questions: {{ questions|length }}</p>
+    <p class="total">Total Marks: {{ total_marks }}</p>
+
+    <hr>
+
+
+<h2>Question Paper</h2>
+
+    {% for question in questions %}
+        <div class="question">
+            <strong>{{ forloop.counter }}. {{ question.text }}</strong>
+            <p>Marks: {{ question.marks }}</p>
+        </div>
+    {% endfor %}
+    </div>
+
+    <hr>
+
+   <div id="answer-key">
+    <h2>Teacher's Answer Key</h2>
+    {% for question in questions %}
+    <div class="question">
+        <strong>{{ forloop.counter }}. {{ question.text }}</strong>
+        <p class="answer">{{ question.answer }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+   <button onclick="document.body.className='print-paper'; window.print();">
+    Print Question Paper
+</button>
+
+<button onclick="document.body.className='print-answer'; window.print();">
+    Print Answer Key
+</button>
+
+<button onclick="document.body.className=''; window.location.href='{% url 'question_bank' %}'">
+    Back to Question Bank
+</button>
+
+</div>
+</body>
+</html>

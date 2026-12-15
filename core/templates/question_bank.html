@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Question Bank</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f0fa;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #59358c;
+        }
+
+        .question {
+            padding: 15px;
+            margin: 12px 0;
+            background: #f7f4fc;
+            border-left: 4px solid #7546a8;
+            border-radius: 6px;
+        }
+
+        .answer {
+            color: #26734d;
+            margin-top: 8px;
+        }
+
+        button {
+            background: #68409b;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #492b70;
+        }
+
+        .marks {
+            color: #68409b;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Teacher Question Bank</h1>
+    <h3>{{ school.name }}</h3>
+
+    <p>Select the questions you want to include in your paper.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="{% url 'generate_paper' %}">
+        {% csrf_token %}
+
+        {% for question in questions %}
+            <div class="question">
+
+                <label>
+                    <input type="checkbox"
+                           name="questions"
+                           value="{{ question.id }}">
+
+                    <strong>{{ forloop.counter }}. {{ question.text }}</strong>
+                </label>
+
+                <p class="answer">
+                    Answer: {{ question.answer }}
+                </p>
+
+                <p class="marks">
+                    Marks: {{ question.marks }}
+                    | Difficulty: {{ question.get_difficulty_display }}
+                    | Subject: {{ question.subject.name }}
+                </p>
+
+            </div>
+        {% empty %}
+            <p>No questions available.</p>
+        {% endfor %}
+
+        <button type="submit">Generate Question Paper</button>
+
+    </form>
+
+</div>
+</body>
+</html>

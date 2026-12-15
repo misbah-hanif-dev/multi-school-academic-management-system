@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-School Academic Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f6fb;
+            color: #243247;
+        }
+
+        header {
+            background-color: #163b68;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        header h1 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #dce8f8;
+        }
+
+        nav {
+            background-color: white;
+            padding: 16px 8%;
+            box-shadow: 0 2px 8px #dce2eb;
+        }
+
+        nav a {
+            color: #163b68;
+            text-decoration: none;
+            margin-right: 24px;
+            font-weight: bold;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .welcome h2 {
+            color: #163b68;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .welcome p {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+            padding: 20px 8% 50px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 28px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px #dce2eb;
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #163b68;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            line-height: 1.6;
+            color: #5d6878;
+        }
+
+        footer {
+            background-color: #163b68;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 21px;
+            }
+
+            .welcome h2 {
+                font-size: 26px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 6px 12px 6px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Multi-School Academic Management System</h1>
+        <p>Smart Examination and School Administration Portal</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#services">Services</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+
+    <section class="welcome">
+        <h2>Welcome to Our Portal</h2>
+        <p>
+            A centralized platform designed to simplify school administration,
+            manage academic records, and support smart examination preparation.
+        </p>
+    </section>
+
+    <section class="cards" id="services">
+
+        <div class="card">
+            <h3>Student Records</h3>
+            <p>Organize student information and academic records.</p>
+        </div>
+
+        <div class="card">
+            <h3>Attendance</h3>
+            <p>Support attendance tracking and record management.</p>
+        </div>
+
+        <div class="card">
+            <h3>Fee Management</h3>
+            <p>Maintain school fee information and payment records.</p>
+        </div>
+
+        <div class="card">
+            <h3>Smart Examinations</h3>
+            <p>Prepare for a digital question bank and test paper generator.</p>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>Multi-School Academic Management and Smart Examination System</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Teacher Dashboard</h2>
+
+    <p>Welcome, {{ request.user.username }}!</p>
+
+    <p>School: {{ school.name }}</p>
+</div>
+
+<div class="card">
+    <h3>Academic Management</h3>
+
+    <p>Manage your academic activities.</p>
+
+    <a href="{% url 'question_bank' %}">
+        <button type="button">Open Question Bank</button>
+    </a>
+</div>
+
+<div class="card">
+    <h3>Smart Examination System</h3>
+
+    <p>Select questions and generate your examination paper.</p>
+
+    <a href="{% url 'question_bank' %}">
+        <button type="button">Generate Question Paper</button>
+    </a>
+</div>
+<a href="{% url 'mark_attendance' %}">
+    Mark Attendance
+</a>
+</div>
+<br>
+
+<div>
+    <a href="{% url 'attendance_report' %}">
+    View Attendance Report
+</a>
+{% endblock %}

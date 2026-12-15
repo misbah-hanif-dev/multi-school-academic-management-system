@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Student Form{% endblock %}
+{% block navlinks %}<a href="{% url 'student_list' %}">Back</a>{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{% if student %}Edit Student{% else %}Add Student{% endif %}</h2>
+  <form method="post">
+    {% csrf_token %}
+    <label>Name</label><br>
+    <input type="text" name="name" value="{{ student.name|default:'' }}" required><br>
+    <label>Roll Number</label><br>
+    <input type="text" name="roll_number" value="{{ student.roll_number|default:'' }}" required><br>
+    <button class="btn" type="submit">Save</button>
+  </form>
+</div>
+{% endblock %}
